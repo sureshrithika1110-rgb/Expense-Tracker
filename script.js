@@ -54,6 +54,7 @@ function deleteTransaction(index) {
     }
 }
 
+
 function updateDashboard() {
     let income = 0;
     let expense = 0;
@@ -72,8 +73,12 @@ function updateDashboard() {
 
     let history = document.getElementById("history");
     history.innerHTML = "";
-
+let search = document.getElementById("search")?.value.toLowerCase() || "";
+let filter = document.getElementById("filter")?.value || "all";
     transactions.forEach((item, index) => {
+        if (!item.title.toLowerCase().includes(search)) return;
+        if (filter !== "all" && item.type !== filter) return;
+
         let li = document.createElement("li");
         li.textContent = item.title + " - ₹" + item.amount + " (" + item.type + ") ";
 
