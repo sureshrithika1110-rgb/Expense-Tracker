@@ -1,5 +1,9 @@
 
-let transactions = [];
+let transactions = JSON.parse(localStorage.getItem("transactions")) || [];
+
+function saveData() {
+    localStorage.setItem("transactions", JSON.stringify(transactions));
+}
 
 function addTransaction() {
     let title = document.getElementById("title").value;
@@ -12,7 +16,7 @@ function addTransaction() {
     }
 
     transactions.push({ title, amount, type });
-
+    saveData();
     updateDashboard();
 
     document.getElementById("title").value = "";
@@ -38,12 +42,14 @@ function editTransaction(index) {
     }
 
     transactions[index] = { title, amount, type };
+    saveData();
     updateDashboard();
 }
 
 function deleteTransaction(index) {
     if (confirm("Are you sure you want to delete?")) {
         transactions.splice(index, 1);
+        saveData();
         updateDashboard();
     }
 }
@@ -84,3 +90,5 @@ function updateDashboard() {
         history.appendChild(li);
     });
 }
+
+updateDashboard();
