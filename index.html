@@ -39,6 +39,15 @@
     <button onclick="addTransaction()">Add</button>
 
     <h2>Transaction History</h2>
+    
+<input type="text" id="search" placeholder="Search transaction..." oninput="updateDashboard()">
+
+<select id="filter" onchange="updateDashboard()">
+    <option value="all">All</option>
+    <option value="income">Income</option>
+    <option value="expense">Expense</option>
+</select>
+
     <ul id="history"></ul>
 
     <script src="script.js"></script>
